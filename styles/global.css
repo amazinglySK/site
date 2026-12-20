@@ -135,24 +135,12 @@
     width: 80%;
 }
 
-.post-home {
-    width: 65%;
-    margin-top: 1rem;
-}
-
-.post-page-title {
-    color: var(--accent-color);
-    font-size: 3rem;
-    margin: 1rem 0;
-}
-
 .post-page {
     margin: 1rem auto;
     width: 65%;
 }
 
 @media (max-width: 850px) {
-    .post-home,
     .post-page {
         width: 80%;
     }

@@ -11,14 +11,14 @@ export default function Blog({ posts }) {
                 <title>stylus | amazinglySK</title>
             </Head>
             <main>
-                <div className="container post-home">
+                <div className="mt-4 w-4/5 md:w-2/3">
                     <Link href="/">Back to the portfolio</Link>
-                    <h1 className="post-page-title">
+                    <h1 className="my-4 text-5xl text-primary">
                         stylus (/ˈstʌɪləs/) : 🖋️
                     </h1>
                     <PostHome posts={posts} />
                 </div>
-            <Footer></Footer>
+                <Footer></Footer>
             </main>
         </>
     );
