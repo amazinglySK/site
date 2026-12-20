@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function PostCard({ readingTime, title, desc, link, tags }) {
@@ -8,9 +8,10 @@ export default function PostCard({ readingTime, title, desc, link, tags }) {
             <Card className="gap-4 transition-colors group-hover:border-primary">
                 <CardHeader>
                     <p className="m-0 text-xl text-primary">{readingTime} min</p>
-                    <CardTitle className="text-4xl leading-tight group-hover:underline">
+                    {/* CardTitle renders a <div>; keep the <h2> for heading order */}
+                    <h2 className="text-4xl leading-tight font-semibold group-hover:underline">
                         {title}
-                    </CardTitle>
+                    </h2>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                     <p className="m-0 text-xl">{desc}</p>
