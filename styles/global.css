@@ -11,7 +11,6 @@
 :root {
     --radius: 0.625rem;
     --background: #fff2db;
-    --frame: #ffe5bf;
     --foreground: #2a1f17;
     --card: #fffaf3;
     --card-foreground: #2a1f17;
@@ -34,7 +33,6 @@
 
 .dark {
     --background: #1b262c;
-    --frame: #16232a;
     --foreground: #bbe1fa;
     --card: #183747;
     --card-foreground: #bbe1fa;
@@ -60,7 +58,6 @@
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
     --color-background: var(--background);
-    --color-frame: var(--frame);
     --color-link: var(--link);
     --color-wave: var(--wave);
     --color-foreground: var(--foreground);
