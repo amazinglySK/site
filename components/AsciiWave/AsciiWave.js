@@ -87,7 +87,9 @@ export default function AsciiWave({ className }) {
         mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
         reduce.addEventListener("change", start);
         let alive = true;
-        document.fonts.ready.then(() => alive && start());
+        // nothing in the DOM uses JetBrains Mono, so fonts.ready would resolve before it is fetched
+        const fonts = ["400", "700"].map((w) => document.fonts.load(`${w} 16px "JetBrains Mono"`));
+        Promise.all(fonts).catch(() => {}).then(() => alive && start()); // on a font error, draw with the fallback
 
         return () => {
             alive = false;

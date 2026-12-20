@@ -18,7 +18,7 @@ export default function Home({ posts }) {
 }
 
 export async function getStaticProps() {
-    const posts = (await GetAllPosts()).slice(0, 3).map((p) => ({
+    const posts = (await GetAllPosts(3)).map((p) => ({
         title: p.title,
         slug: p.slug,
         readingTime: p.readingTime,
