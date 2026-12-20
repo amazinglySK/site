@@ -4,7 +4,7 @@ import Footer from "../Footer/Footer";
 export default function Post({ content, created, updated, title }) {
     return (
         <>
-            <h2 className={styles.date}>{created}</h2>
+            <p className={styles.date}>{created}</p>
             <h1 className={styles.title}>{title}</h1>
             <div
                 className={styles.content}

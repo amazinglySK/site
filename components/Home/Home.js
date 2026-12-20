@@ -39,7 +39,7 @@ export default function HomePage() {
                 </p>
             </div>
             <div className={styles.right_container}>
-                <img className={styles.pfp_image} src="/pfp.jpg" />
+                <img className={styles.pfp_image} src="/pfp.jpg" alt="Shashwat Krishna" />
                 <div className={styles.link_container}>
                     <a href="https://github.com/amazinglySK" target={"_blank"}>
                         GITHUB

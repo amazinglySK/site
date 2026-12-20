@@ -7,7 +7,7 @@ export default function PostCard({ readingTime, title, desc, link, tags }) {
             <div>
                 <div className={styles.card}>
                     <p className={styles.reading_time}>{readingTime} min</p>
-                    <h1 className={styles.title}>{title}</h1>
+                    <h2 className={styles.title}>{title}</h2>
                     <p className={styles.description}>{desc}</p>
                 </div>
                 <div className={styles.tags}>
