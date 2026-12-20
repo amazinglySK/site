@@ -3,8 +3,9 @@ import { useEffect } from "react";
 
 export default function Blob() {
     useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         let el = document.getElementById("blob");
-        window.onpointermove = (event) => {
+        const onMove = (event) => {
             const { clientX, clientY } = event;
             el.animate(
                 {
@@ -14,7 +15,9 @@ export default function Blob() {
                 { duration: 1500, fill: "forwards" }
             );
         };
-    });
+        window.addEventListener("pointermove", onMove);
+        return () => window.removeEventListener("pointermove", onMove);
+    }, []);
     return (
         <>
             <div id="blob" className={styles.blob}></div>
