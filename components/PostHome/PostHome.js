@@ -19,10 +19,9 @@ export default function PostHome({ posts }) {
                 />
             ))}
             {shown < posts.length && (
-                // shortcut: font-sans and text colour because preflight is off (buttons inherit neither); drop in Task 9
                 <Button
                     variant="outline"
-                    className="self-start font-sans text-base text-primary"
+                    className="self-start text-base text-primary"
                     onClick={() => setShown(shown + AppConfig.postsPerLoad)}
                 >
                     Load More Posts

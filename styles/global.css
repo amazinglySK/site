@@ -1,7 +1,4 @@
-/* shortcut: preflight (Tailwind's reset) is off until every page is converted; Task 9 switches to @import "tailwindcss" */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 @theme {
@@ -53,80 +50,18 @@
 }
 
 @layer base {
-    /* the one piece of preflight needed now: borders draw solid once a width is set (prose quotes, Card) */
-    *,
-    ::before,
-    ::after {
-        border: 0 solid var(--color-border);
-    }
-
-    :root {
-        --accent-color: #ffc600;
-        --bg-color: #000000;
-        --secondary-bg-color: #8d99ae;
-        --primary-text-color: #eeeeee;
+    * {
+        border-color: var(--color-border);
     }
 
     body {
+        /* the Blob's blur layer is positioned against the body; drop with Blob in Plan 2 */
         position: relative;
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        background-color: var(--bg-color);
-    }
-
-    html {
-        font-size: 100%;
-        font-family: var(--font-sans);
-        color: #eeeeee;
-    }
-
-    main h1 {
-        font-size: 2rem;
-    }
-
-    main p {
-        font-size: 1.5rem;
+        background-color: var(--color-background);
+        color: var(--color-foreground);
     }
 
     a {
-        text-decoration: none;
-        color: var(--accent-color);
-    }
-
-    main {
-        position: relative;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        z-index: 100;
-        align-items: center;
-        justify-content: center;
-    }
-
-    @media (max-width: 850px) {
-        html {
-            font-size: 95%;
-        }
+        color: var(--color-primary);
     }
 }
-
-/* Old page classes stay unlayered so Tailwind's own `container` utility can't override them. Removed as pages convert. */
-.dont-break-out {
-    /* These are technically the same, but use both */
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-
-    -ms-word-break: break-all;
-    /* This is the dangerous one in WebKit, as it breaks things wherever */
-    word-break: break-all;
-    /* Instead use this non-standard one: */
-    word-break: break-word;
-
-    /* Adds a hyphen where the word breaks, if supported (No Blink) */
-    -ms-hyphens: auto;
-    -moz-hyphens: auto;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-}
-
