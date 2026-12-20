@@ -27,6 +27,6 @@ export default function Blog({ posts }) {
 export async function getStaticProps() {
     return {
         props: { posts: await GetAllPosts() },
-        revalidate: 60,
+        revalidate: 300,
     };
 }
