@@ -1,37 +1,66 @@
-:root {
-    --accent-color: #ffc600;
-    --bg-color: #000000;
-    --secondary-bg-color: #8d99ae;
-    --primary-text-color: #eeeeee;
+/* shortcut: preflight (Tailwind's reset) is off until every page is converted; Task 9 switches to @import "tailwindcss" */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@plugin "@tailwindcss/typography";
+
+@theme {
+    --font-sans: "Josefin Sans", sans-serif;
 }
 
-body {
-    position: relative;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    background-color: var(--bg-color);
+@layer base {
+    :root {
+        --accent-color: #ffc600;
+        --bg-color: #000000;
+        --secondary-bg-color: #8d99ae;
+        --primary-text-color: #eeeeee;
+    }
+
+    body {
+        position: relative;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-color);
+    }
+
+    html {
+        font-size: 100%;
+        font-family: var(--font-sans);
+        color: #eeeeee;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    p {
+        font-size: 1.5rem;
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--accent-color);
+    }
+
+    main {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (max-width: 850px) {
+        html {
+            font-size: 95%;
+        }
+    }
 }
 
-html {
-    font-size: 100%;
-    font-family: "Josefin Sans", sans-serif;
-    color: #eeeeee;
-}
-
-h1 {
-    font-size: 2rem;
-}
-
-p {
-    font-size: 1.5rem;
-}
-
-a {
-    text-decoration: none;
-    color: var(--accent-color);
-}
-
+/* Old page classes stay unlayered so Tailwind's own `container` utility can't override them. Removed as pages convert. */
 .dont-break-out {
     /* These are technically the same, but use both */
     overflow-wrap: break-word;
@@ -50,23 +79,12 @@ a {
     hyphens: auto;
 }
 
-main {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-}
-
 .special {
     color: var(--accent-color);
 }
 
 .container {
     width: 80%;
-    /* margin: 2rem auto; */
 }
 
 .post-home {
@@ -86,10 +104,6 @@ main {
 }
 
 @media (max-width: 850px) {
-    html {
-        font-size: 95%;
-    }
-
     .post-home,
     .post-page {
         width: 80%;
