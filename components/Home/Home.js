@@ -83,9 +83,9 @@ export default function HomePage({ posts }) {
                 </nav>
             </div>
 
-            <div className="order-first flex flex-col md:order-none">
-                <AsciiWave className="block h-0 min-h-[58vh] w-full flex-1 md:min-h-130" />
-                <p className="px-3 pb-4 text-sm text-muted-foreground md:px-4">
+            <div className="flex flex-col gap-2 md:justify-center">
+                <AsciiWave className="block w-full" />
+                <p className="px-3 text-sm text-muted-foreground md:px-0">
                     After Hokusai, <i>The Great Wave off Kanagawa</i>, c. 1831
                 </p>
             </div>

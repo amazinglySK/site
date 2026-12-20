@@ -32,7 +32,7 @@ export default function AsciiWave({ className }) {
             const w = cv.clientWidth, h = cv.clientHeight;
             cv.width = w * dpr;
             cv.height = h * dpr;
-            cw = Math.min((w - 32) / cols, (h - 24) / (rows * 2));
+            cw = Math.min(w / cols, h / (rows * 2));
             ch = cw * 2;
             ox = (w - cw * cols) / 2;
             oy = (h - ch * rows) / 2;
@@ -104,6 +104,8 @@ export default function AsciiWave({ className }) {
             role="img"
             aria-label="Hokusai's Great Wave off Kanagawa, its claw-like crest drawn in text characters"
             className={className}
+            // canvas takes the art's own shape (each cell is twice as tall as wide), so nothing is left empty around it
+            style={{ aspectRatio: `${wave.cols} / ${wave.rows * 2}` }}
         />
     );
 }
