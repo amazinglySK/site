@@ -53,8 +53,11 @@
 }
 
 @layer base {
-    * {
-        border-color: var(--color-border);
+    /* the one piece of preflight needed now: borders draw solid once a width is set (prose quotes, Card) */
+    *,
+    ::before,
+    ::after {
+        border: 0 solid var(--color-border);
     }
 
     :root {
@@ -78,11 +81,11 @@
         color: #eeeeee;
     }
 
-    h1 {
+    main h1 {
         font-size: 2rem;
     }
 
-    p {
+    main p {
         font-size: 1.5rem;
     }
 
@@ -133,15 +136,4 @@
 
 .container {
     width: 80%;
-}
-
-.post-page {
-    margin: 1rem auto;
-    width: 65%;
-}
-
-@media (max-width: 850px) {
-    .post-page {
-        width: 80%;
-    }
 }

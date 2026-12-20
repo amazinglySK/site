@@ -11,7 +11,7 @@ export default function PostPage(props) {
             <Head>
                 <title>{props.title}</title>
             </Head>
-            <div className="container post-page">
+            <div className="mx-auto my-4 w-4/5 md:w-2/3">
                 <Link href="/blog/">Back to the blog</Link>
                 <Post
                     content={props.content}
