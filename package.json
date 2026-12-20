@@ -9,7 +9,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "contentful": "^9.2.5",
-    "next": "^16.1.6",
+    "next": "^16.5.3",
     "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
