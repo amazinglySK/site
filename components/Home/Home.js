@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@components/ThemeToggle/ThemeToggle";
 
 export default function HomePage() {
     return (
         <div className="mt-4 flex flex-col-reverse gap-4 md:flex-row">
             <div className="w-full md:w-3/5">
-                <h1 className="my-5 text-3xl font-bold">
-                    Hey I am <span className="text-primary">Shashwat</span> !
-                </h1>
+                <div className="flex items-center justify-between gap-4">
+                    <h1 className="my-5 text-3xl font-bold">
+                        Hey I am <span className="text-primary">Shashwat</span> !
+                    </h1>
+                    <ThemeToggle />
+                </div>
                 <ul className="my-4 list-disc pl-10 text-xl leading-normal">
                     <li>📍 East Lansing, MI</li>
                     <li>
