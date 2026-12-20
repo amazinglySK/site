@@ -32,19 +32,14 @@ export let GetPosts = async (iter) => {
         skip: skipCount,
     });
 
-    let resEd = await Promise.all(
-        res.items.map(async (it) => {
-            it = { ...it, tags: [] };
-            for (const j of it.metadata.tags) {
-                let { name } = await client.getTag(j.sys.id);
-                it.tags.push(name);
-            }
-            it.fields.readingTime = calcReadingTime(
-                it.fields.content.split(" ").length
-            );
-            return it;
-        })
-    );
+    const tagNames = await LoadAllTags();
+    let resEd = res.items.map((it) => {
+        it = { ...it, tags: it.metadata.tags.map((t) => tagNames[t.sys.id]) };
+        it.fields.readingTime = calcReadingTime(
+            it.fields.content.split(" ").length
+        );
+        return it;
+    });
 
     let more = resEd.length == lim;
 
