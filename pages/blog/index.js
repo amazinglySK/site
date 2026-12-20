@@ -2,8 +2,9 @@ import Head from "next/head";
 import PostHome from "@components/PostHome/PostHome";
 import Footer from "@components/Footer/Footer";
 import Link from "next/link";
+import { GetAllPosts } from "@contentful/postHandlers";
 
-export default function Blog() {
+export default function Blog({ posts }) {
     return (
         <>
             <Head>
@@ -15,10 +16,17 @@ export default function Blog() {
                     <h1 className="post-page-title">
                         stylus (/ˈstʌɪləs/) : 🖋️
                     </h1>
-                    <PostHome />
+                    <PostHome posts={posts} />
                 </div>
             <Footer></Footer>
             </main>
         </>
     );
+}
+
+export async function getStaticProps() {
+    return {
+        props: { posts: await GetAllPosts() },
+        revalidate: 60,
+    };
 }

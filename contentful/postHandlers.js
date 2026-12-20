@@ -1,4 +1,3 @@
-import { AppConfig } from "@utils/config";
 const contentful = require("contentful");
 
 const client = contentful.createClient({
@@ -21,29 +20,25 @@ let calcReadingTime = (wordCount) => {
     return readingTime;
 };
 
-export let GetPosts = async (iter) => {
-    const lim = AppConfig.postsPerLoad;
-    const skipCount = iter * lim;
-    let res = await client.getEntries({
-        content_type: "post",
-        select: "sys.id,fields.title,fields.desc,fields.slug,fields.readingTime,metadata.tags,fields.content",
-        order: "-sys.createdAt",
-        limit: lim,
-        skip: skipCount,
-    });
-
-    const tagNames = await LoadAllTags();
-    let resEd = res.items.map((it) => {
-        it = { ...it, tags: it.metadata.tags.map((t) => tagNames[t.sys.id]) };
-        it.fields.readingTime = calcReadingTime(
-            it.fields.content.split(" ").length
-        );
-        return it;
-    });
-
-    let more = resEd.length == lim;
-
-    return [resEd, more];
+// Runs at build/ISR time, so props stay small: no post content is sent to the browser.
+export let GetAllPosts = async () => {
+    const [res, tagNames] = await Promise.all([
+        client.getEntries({
+            content_type: "post",
+            select: "sys.id,fields.title,fields.desc,fields.slug,metadata.tags,fields.content",
+            order: "-sys.createdAt",
+            limit: 1000, // Contentful's max per request; plenty for this blog
+        }),
+        LoadAllTags(),
+    ]);
+    return res.items.map((it) => ({
+        id: it.sys.id,
+        title: it.fields.title,
+        desc: it.fields.desc ?? null,
+        slug: it.fields.slug,
+        readingTime: calcReadingTime(it.fields.content.split(" ").length),
+        tags: it.metadata.tags.map((t) => tagNames[t.sys.id]).filter(Boolean),
+    }));
 };
 
 export let GetAPost = async (slug) => {
@@ -55,14 +50,6 @@ export let GetAPost = async (slug) => {
     res.items[0].sys.createdAt = new Date(res.items[0].sys.createdAt);
     res.items[0].sys.updatedAt = new Date(res.items[0].sys.updatedAt);
     return res.items[0];
-};
-
-export let GetAllPosts = async () => {
-    let res = await client.getEntries({
-        content_type: "post",
-        select: "sys.id,fields.title,fields.desc,fields.slug,fields.readingTime",
-    });
-    return res.items;
 };
 
 export let GetAllPostSlugs = async () => {
