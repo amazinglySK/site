@@ -86,8 +86,6 @@
     }
 
     body {
-        /* the Blob's blur layer is positioned against the body; drop with Blob in Plan 2 */
-        position: relative;
         background-color: var(--color-background);
         color: var(--color-foreground);
     }

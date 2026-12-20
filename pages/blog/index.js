@@ -11,7 +11,7 @@ export default function Blog({ posts }) {
             <Head>
                 <title>stylus | amazinglySK</title>
             </Head>
-            <main className="relative z-100 flex min-h-screen flex-col items-center justify-center">
+            <main className="flex min-h-screen flex-col items-center justify-center">
                 <div className="mt-4 w-4/5 md:w-2/3">
                     <div className="flex items-center justify-between gap-4">
                         <Link href="/">Back to the portfolio</Link>
