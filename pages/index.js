@@ -11,7 +11,7 @@ export default function Home() {
             </Head>
             <Blob />
             <main>
-                <div className="container">
+                <div className="w-4/5">
                     <HomePage />
                 </div>
                 <Footer></Footer>
