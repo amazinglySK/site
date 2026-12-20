@@ -1,5 +1,6 @@
 import "@styles/global.css";
 import Head from "next/head";
+import { ThemeProvider } from "next-themes";
 
 function MyApp({ Component, pageProps }) {
     return (
@@ -13,7 +14,7 @@ function MyApp({ Component, pageProps }) {
                     crossOrigin="true"
                 />
                 <link
-                    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
                     rel="stylesheet"
                 />
                 <meta name="description" content="amazinglysk's website 🌐!"/>
@@ -30,7 +31,9 @@ function MyApp({ Component, pageProps }) {
                 <meta name="google-site-verification" content="3rvFdWCNXsKUzbaP0vAkBdaZPdkdIzO_PKry2ElJBW8" />
                 <meta name="twitter:image" content="https://amazinglysk.vercel.app/og_img.png"/>
             </Head>
-            <Component {...pageProps} />
+            <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+                <Component {...pageProps} />
+            </ThemeProvider>
         </>
     );
 }
