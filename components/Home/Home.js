@@ -1,14 +1,15 @@
-import styles from "./Home.module.css";
 import Link from "next/link";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
     return (
-        <div className={styles.split_container}>
-            <div className={styles.left_container}>
-                <h1>
-                    Hey I am <span className="special">Shashwat</span> !
+        <div className="mt-4 flex flex-col-reverse gap-4 md:flex-row">
+            <div className="w-full md:w-3/5">
+                <h1 className="my-5 text-3xl font-bold">
+                    Hey I am <span className="text-primary">Shashwat</span> !
                 </h1>
-                <ul className={styles.list}>
+                <ul className="my-4 list-disc pl-10 text-xl leading-normal">
                     <li>📍 East Lansing, MI</li>
                     <li>
                         🧑‍🎓 CS & Math major at{" "}
@@ -19,34 +20,40 @@ export default function HomePage() {
                     </li>
                     <li>🤝 Freelance developer</li>
                 </ul>
-                <blockquote className={styles.quote}>
+                <blockquote className="my-6 border-l-4 border-primary pl-6 text-xl leading-relaxed italic text-muted-foreground [&_strong]:font-semibold [&_strong]:text-primary">
                     "First part of your life you <strong>learn</strong>; second part of your life you <strong>earn</strong>; third part of your life you <strong>return</strong>."
                     <br />
                     — Denzel Washington
                 </blockquote>
-                <p>
+                <p className="my-6 text-2xl">
                     Checkout my blog: <Link href="/blog">stylus</Link>
                     {" "}
                     (I write; sometimes...)
                 </p>
-				
-                <p>Feel free to contact me for any project ideas/discussion</p>
-                <p>
+                <p className="my-6 text-2xl">Feel free to contact me for any project ideas/discussion</p>
+                <p className="my-6 text-2xl">
                     Email me at:{" "}
                     <a href="mailto:krish183@msu.edu">
                         krish183@msu.edu
                     </a>
                 </p>
             </div>
-            <div className={styles.right_container}>
-                <img className={styles.pfp_image} src="/pfp.jpg" alt="Shashwat Krishna" />
-                <div className={styles.link_container}>
-                    <a href="https://github.com/amazinglySK" target={"_blank"}>
-                        GITHUB
-                    </a>
-                    <a href="/resume.pdf" target={"_blank"}>
-                        RESUME
-                    </a>
+            <div className="flex w-full flex-col items-center justify-center md:w-2/5">
+                <Avatar className="size-50 md:size-62">
+                    <AvatarImage src="/pfp.jpg" alt="Shashwat Krishna" className="object-cover" />
+                    <AvatarFallback className="text-4xl">SK</AvatarFallback>
+                </Avatar>
+                <div className="mt-8 flex w-full items-center justify-center gap-8">
+                    <Button asChild variant="link" className="text-2xl">
+                        <a href="https://github.com/amazinglySK" target={"_blank"}>
+                            GITHUB
+                        </a>
+                    </Button>
+                    <Button asChild variant="link" className="text-2xl">
+                        <a href="/resume.pdf" target={"_blank"}>
+                            RESUME
+                        </a>
+                    </Button>
                 </div>
             </div>
         </div>

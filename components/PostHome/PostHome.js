@@ -1,13 +1,13 @@
 import PostCard from "@components/PostCard/PostCard";
 import { AppConfig } from "@utils/config";
 import { useState } from "react";
-import styles from "./PostHome.module.css";
+import { Button } from "@/components/ui/button";
 
 export default function PostHome({ posts }) {
     const [shown, setShown] = useState(AppConfig.postsPerLoad);
 
     return (
-        <>
+        <div className="flex flex-col gap-6">
             {posts.slice(0, shown).map((post) => (
                 <PostCard
                     title={post.title}
@@ -19,13 +19,14 @@ export default function PostHome({ posts }) {
                 />
             ))}
             {shown < posts.length && (
-                <button
-                    className={styles.loadMore}
+                <Button
+                    variant="outline"
+                    className="self-start text-base text-primary"
                     onClick={() => setShown(shown + AppConfig.postsPerLoad)}
                 >
                     Load More Posts
-                </button>
+                </Button>
             )}
-        </>
+        </div>
     );
 }

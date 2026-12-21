@@ -10,8 +10,8 @@ export default function Home() {
                 <title>amazinglySK</title>
             </Head>
             <Blob />
-            <main>
-                <div className="container">
+            <main className="relative z-100 flex min-h-screen flex-col items-center justify-center">
+                <div className="w-4/5">
                     <HomePage />
                 </div>
                 <Footer></Footer>

@@ -10,15 +10,15 @@ export default function Blog({ posts }) {
             <Head>
                 <title>stylus | amazinglySK</title>
             </Head>
-            <main>
-                <div className="container post-home">
+            <main className="relative z-100 flex min-h-screen flex-col items-center justify-center">
+                <div className="mt-4 w-4/5 md:w-2/3">
                     <Link href="/">Back to the portfolio</Link>
-                    <h1 className="post-page-title">
+                    <h1 className="my-4 text-5xl font-bold text-primary">
                         stylus (/ˈstʌɪləs/) : 🖋️
                     </h1>
                     <PostHome posts={posts} />
                 </div>
-            <Footer></Footer>
+                <Footer></Footer>
             </main>
         </>
     );
