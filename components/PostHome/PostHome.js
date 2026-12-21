@@ -21,7 +21,7 @@ export default function PostHome({ posts }) {
             {shown < posts.length && (
                 <Button
                     variant="outline"
-                    className="self-start text-base text-primary"
+                    className="self-start text-base text-link"
                     onClick={() => setShown(shown + AppConfig.postsPerLoad)}
                 >
                     Load More Posts

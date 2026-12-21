@@ -5,25 +5,51 @@
     --font-sans: "Josefin Sans", sans-serif;
 }
 
-/* shadcn tokens, mapped to the site's current dark palette */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* shadcn tokens: warm beige light theme, cool black dark theme (.dark set by next-themes) */
 :root {
     --radius: 0.625rem;
-    --background: #000000;
-    --foreground: #eeeeee;
-    --card: #000000;
-    --card-foreground: #eeeeee;
-    --primary: #ffc600;
-    --primary-foreground: #000000;
-    --secondary: #1f1f1f;
-    --secondary-foreground: #eeeeee;
-    --muted: #1f1f1f;
-    --muted-foreground: #8d99ae;
-    --accent: #1f1f1f;
-    --accent-foreground: #eeeeee;
+    --background: #fff2db;
+    --foreground: #2a1f17;
+    --card: #fffaf3;
+    --card-foreground: #2a1f17;
+    --primary: #f62440;
+    --primary-foreground: #fffaf3;
+    --secondary: #ffe5bf;
+    --secondary-foreground: #2a1f17;
+    --muted: #ffe5bf;
+    --muted-foreground: #6e5844;
+    --accent: #ffe5bf;
+    --accent-foreground: #2a1f17;
+    --destructive: #dc2626;
+    --border: #f5d9af;
+    --input: #f5d9af;
+    /* deeper than --primary so small link text meets contrast */
+    --link: #d91a36;
+    --ring: #d91a36;
+    --wave: #2a1f17;
+}
+
+.dark {
+    --background: #1b262c;
+    --foreground: #bbe1fa;
+    --card: #183747;
+    --card-foreground: #bbe1fa;
+    --primary: #5fa8dc;
+    --primary-foreground: #1b262c;
+    --secondary: #16232a;
+    --secondary-foreground: #bbe1fa;
+    --muted: #16232a;
+    --muted-foreground: #8fb3cc;
+    --accent: #0f4c75;
+    --accent-foreground: #bbe1fa;
     --destructive: #ef4444;
-    --border: #3a3a3a;
-    --input: #3a3a3a;
-    --ring: #ffc600;
+    --border: #0f4c75;
+    --input: #0f4c75;
+    --link: #7dbbe6;
+    --ring: #7dbbe6;
+    --wave: #e8edf0;
 }
 
 @theme inline {
@@ -32,6 +58,8 @@
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
     --color-background: var(--background);
+    --color-link: var(--link);
+    --color-wave: var(--wave);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
@@ -55,13 +83,30 @@
     }
 
     body {
-        /* the Blob's blur layer is positioned against the body; drop with Blob in Plan 2 */
-        position: relative;
         background-color: var(--color-background);
         color: var(--color-foreground);
     }
 
     a {
-        color: var(--color-primary);
+        color: var(--color-link);
     }
+}
+
+/* post bodies follow the theme tokens in both themes (unlayered, so it beats the plugin's defaults) */
+.prose {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-lead: var(--muted-foreground);
+    --tw-prose-links: var(--link);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-counters: var(--muted-foreground);
+    --tw-prose-bullets: var(--muted-foreground);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-quote-borders: var(--border);
+    --tw-prose-captions: var(--muted-foreground);
+    --tw-prose-kbd: var(--foreground);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-th-borders: var(--border);
+    --tw-prose-td-borders: var(--border);
 }
