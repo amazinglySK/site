@@ -6,6 +6,8 @@ const SETS = [[], [".", ","], [":", ";"], ["-", "~"], ["=", "+"], ["c", "o", "x"
 const WILD = "!@#$%&*<>/\\|{}[]?^~=+";
 const FRAME_MS = 70; // ~14 fps keeps the typed, flickery feel
 const SHIMMER = 0.025;
+const GLOW_RADIUS = 0.32; // share of the canvas width
+const GLOW_LAG = 220; // ms per easing step; higher is more sluggish
 
 export default function AsciiWave({ className }) {
     const canvasRef = useRef(null);
@@ -25,7 +27,9 @@ export default function AsciiWave({ className }) {
         }
 
         const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-        let cw = 0, ch = 0, ox = 0, oy = 0, dpr = 1, t0 = performance.now(), last = 0, raf = 0;
+        let cw = 0, ch = 0, ox = 0, oy = 0, dpr = 1, t0 = performance.now(), last = 0, prev = 0, raf = 0;
+        // the blob (x, y) chases a midpoint (mx, my) that chases the pointer (tx, ty), so it is slow to set off as well as to arrive
+        const glow = { x: 0, y: 0, mx: 0, my: 0, tx: 0, ty: 0, on: false, power: 0 };
 
         function size() {
             dpr = devicePixelRatio || 1;
@@ -38,13 +42,35 @@ export default function AsciiWave({ className }) {
             oy = (h - ch * rows) / 2;
         }
 
+        function moveGlow(now) {
+            const dt = now - prev;
+            prev = now;
+            const follow = 1 - Math.exp(-dt / GLOW_LAG);
+            glow.mx += (glow.tx - glow.mx) * follow;
+            glow.my += (glow.ty - glow.my) * follow;
+            glow.x += (glow.mx - glow.x) * follow;
+            glow.y += (glow.my - glow.y) * follow;
+            glow.power += (glow.on - glow.power) * (1 - Math.exp(-dt / 180));
+            if (!glow.on && glow.power < 0.01) glow.power = 0;
+        }
+
+        // 1 at the pointer, 0 at the blob's slowly wobbling edge
+        function glowAt(px, py, now) {
+            const dx = px - glow.x, dy = py - glow.y, a = Math.atan2(dy, dx);
+            const edge = 1 + 0.1 * Math.sin(3 * a + now / 700) + 0.07 * Math.sin(2 * a - now / 1100);
+            const d = Math.hypot(dx, dy) / (cv.clientWidth * GLOW_RADIUS * edge);
+            return d < 1 ? glow.power * (1 - d * d) ** 2 : 0;
+        }
+
         function draw(now) {
             cx.setTransform(dpr, 0, 0, dpr, 0, 0);
             cx.clearRect(0, 0, cv.width, cv.height);
             cx.font = `${ch < 16 ? 700 : 400} ${(ch / 1.2).toFixed(2)}px "JetBrains Mono", ui-monospace, monospace`;
             cx.textBaseline = "top";
-            cx.fillStyle = getComputedStyle(cv).getPropertyValue("--wave").trim();
-            const still = reduce.matches;
+            const css = getComputedStyle(cv);
+            const ink = css.getPropertyValue("--wave").trim(), light = css.getPropertyValue("--wave-glow").trim();
+            cx.fillStyle = ink;
+            const still = reduce.matches, lit = !still && glow.power > 0;
             for (let y = 0; y < rows; y++) {
                 for (let x = 0; x < cols; x++) {
                     const i = y * cols + x, lvl = L[i];
@@ -53,19 +79,29 @@ export default function AsciiWave({ className }) {
                         ? WILD[(Math.random() * WILD.length) | 0] // settle-in on load
                         : SETS[lvl][G[i] % SETS[lvl].length];
                     cx.globalAlpha = 0.45 + (0.55 * lvl) / 9;
-                    cx.fillText(chr, ox + x * cw, oy + y * ch);
+                    const px = ox + x * cw, py = oy + y * ch;
+                    cx.fillText(chr, px, py);
+                    const g = lit ? glowAt(px + cw / 2, py + cw, now) : 0;
+                    if (g > 0.01) {
+                        cx.globalAlpha = g;
+                        cx.fillStyle = light;
+                        cx.fillText(chr, px, py);
+                        cx.fillStyle = ink;
+                    }
                 }
             }
             cx.globalAlpha = 1;
-            if (still) return;
-            for (let k = 0; k < N * SHIMMER; k++) G[(Math.random() * N) | 0] = (Math.random() * 5) | 0;
         }
 
         function loop(now) {
-            if (now - last > FRAME_MS) {
-                draw(now);
+            moveGlow(now);
+            const tick = now - last > FRAME_MS;
+            if (tick) {
+                for (let k = 0; k < N * SHIMMER; k++) G[(Math.random() * N) | 0] = (Math.random() * 5) | 0;
                 last = now;
             }
+            // the glow needs every frame to move smoothly; the shimmer alone stays at FRAME_MS
+            if (tick || glow.power > 0) draw(now);
             raf = reduce.matches ? 0 : requestAnimationFrame(loop);
         }
 
@@ -80,6 +116,19 @@ export default function AsciiWave({ className }) {
             size();
             draw(performance.now());
         };
+        const onMove = (e) => {
+            glow.tx = e.offsetX;
+            glow.ty = e.offsetY;
+            if (!glow.power) {
+                // appear under the pointer, don't fly in
+                glow.x = glow.mx = glow.tx;
+                glow.y = glow.my = glow.ty;
+            }
+            glow.on = true;
+        };
+        const onLeave = () => (glow.on = false);
+        cv.addEventListener("pointermove", onMove);
+        cv.addEventListener("pointerleave", onLeave);
         const ro = new ResizeObserver(redraw);
         ro.observe(cv);
         // theme switches only change --wave; with reduced motion nothing else would repaint
@@ -94,6 +143,8 @@ export default function AsciiWave({ className }) {
         return () => {
             alive = false;
             cancelAnimationFrame(raf);
+            cv.removeEventListener("pointermove", onMove);
+            cv.removeEventListener("pointerleave", onLeave);
             ro.disconnect();
             mo.disconnect();
             reduce.removeEventListener("change", start);

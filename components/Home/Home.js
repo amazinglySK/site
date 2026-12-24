@@ -37,16 +37,24 @@ export default function HomePage({ posts }) {
                         <ToggleGroupItem value="long" className="rounded-full px-3.5">Long</ToggleGroupItem>
                     </ToggleGroup>
                     <p>
-                        CS &amp; Math at{" "}
-                        <a href="https://msu.edu" target="_blank" rel="noopener noreferrer">Michigan State</a>{" "}
-                        and a freelance developer in East Lansing, MI.
+                        I study CS and math at{" "}
+                        <a href="https://msu.edu" target="_blank" rel="noopener noreferrer">Michigan State</a>.
+                        By day, I&apos;m a student intern at the{" "}
+                        <a href="https://entrepreneurship.msu.edu" target="_blank" rel="noopener noreferrer">Burgess Institute</a>,
+                        where clients bring the ideas and I help bring them to life.
                     </p>
                     {bio === "long" && (
-                        <p>
-                            I like taking loose ideas all the way to shipped software. I write on{" "}
-                            <Link href="/blog">stylus</Link>, sometimes. If you have a project in mind, I&apos;d
-                            love to hear about it.
-                        </p>
+                        <>
+                            <p>
+                                Master tinkerer, self-certified. I&apos;m curious about nearly everything, and
+                                &ldquo;want to build something?&rdquo; works on me every time. So far that&apos;s led to
+                                time series research (guessing where the squiggly line goes next) and agentic
+                                applications (teaching software to run its own errands).
+                            </p>
+                            <p>
+                                I also write on <Link href="/blog">stylus</Link>. Well, I did, forever ago. Any day now.
+                            </p>
+                        </>
                     )}
                 </div>
 
@@ -86,7 +94,11 @@ export default function HomePage({ posts }) {
             <div className="flex flex-col gap-2 md:justify-center">
                 <AsciiWave className="block w-full" />
                 <p className="px-3 text-sm text-muted-foreground md:px-0">
-                    After Hokusai, <i>The Great Wave off Kanagawa</i>, c. 1831
+                    After Hokusai,{" "}
+                    <a href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener noreferrer">
+                        <i>The Great Wave off Kanagawa</i>
+                    </a>
+                    , c. 1831
                 </p>
             </div>
         </div>
