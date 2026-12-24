@@ -94,7 +94,11 @@ export default function HomePage({ posts }) {
             <div className="flex flex-col gap-2 md:justify-center">
                 <AsciiWave className="block w-full" />
                 <p className="px-3 text-sm text-muted-foreground md:px-0">
-                    After Hokusai, <i>The Great Wave off Kanagawa</i>, c. 1831
+                    After Hokusai,{" "}
+                    <a href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener noreferrer">
+                        <i>The Great Wave off Kanagawa</i>
+                    </a>
+                    , c. 1831
                 </p>
             </div>
         </div>
