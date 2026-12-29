@@ -29,7 +29,6 @@
     --link: #d91a36;
     --ring: #d91a36;
     --wave: #2a1f17;
-    --wave-glow: #f62440;
 }
 
 .dark {
@@ -51,7 +50,6 @@
     --link: #7dbbe6;
     --ring: #7dbbe6;
     --wave: #e8edf0;
-    --wave-glow: #ffb84d; /* warm, since the blues are darker than --wave and would dim it */
 }
 
 @theme inline {

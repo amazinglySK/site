@@ -2,12 +2,24 @@ import { useEffect, useRef } from "react";
 import wave from "../../data/wave.json";
 
 // Glyphs that swap with each other share a vertical position, so the shimmer flickers in place instead of bobbing.
+// Levels run 1-9, so 0 is unused.
 const SETS = [[], [".", ","], [":", ";"], ["-", "~"], ["=", "+"], ["c", "o", "x", "s", "v"], ["a", "e", "z", "n", "u"], ["X", "K", "H", "#"], ["%", "&", "#", "8"], ["@", "8", "B", "M"]];
 const WILD = "!@#$%&*<>/\\|{}[]?^~=+";
 const FRAME_MS = 70; // ~14 fps keeps the typed, flickery feel
 const SHIMMER = 0.025;
 const GLOW_RADIUS = 0.32; // share of the canvas width
+const PAPER = [255, 242, 219]; // the light theme's --background
+const INK = 2.8; // about 1 / the share of a cell that a dense letter covers
 const GLOW_LAG = 220; // ms per easing step; higher is more sluggish
+
+// Cream shows through around the letters and washes the print's colours out, so on the light page each letter gets
+// a stronger ink: one that averages back to the print's colour once the cream around it is mixed in.
+function inkOnPaper(rgb) {
+    let k = INK;
+    // stop before a channel drops under half its value, or navy and grey turn black
+    rgb.forEach((v, c) => { if (v < PAPER[c]) k = Math.min(k, (PAPER[c] - v / 2) / (PAPER[c] - v)); });
+    return rgb.map((v, c) => Math.min(255, Math.round(PAPER[c] - k * (PAPER[c] - v))));
+}
 
 export default function AsciiWave({ className }) {
     const canvasRef = useRef(null);
@@ -20,10 +32,15 @@ export default function AsciiWave({ className }) {
         const L = new Uint8Array(N);
         const G = new Uint8Array(N);
         const born = new Float32Array(N);
+        const RGB = []; // the print's average colour under each character, from scripts/wave.mjs
+        const INKED = []; // the same, for the light page
         for (let i = 0; i < N; i++) {
             L[i] = +wave.lv[(i / cols) | 0][i % cols];
             G[i] = (Math.random() * 5) | 0;
             born[i] = 200 + Math.random() * 1400;
+            const hex = wave.rgb[(i / cols) | 0].slice((i % cols) * 6, (i % cols) * 6 + 6);
+            RGB[i] = "#" + hex;
+            INKED[i] = `rgb(${inkOnPaper(hex.match(/../g).map((c) => parseInt(c, 16)))})`;
         }
 
         const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,12 +71,12 @@ export default function AsciiWave({ className }) {
             if (!glow.on && glow.power < 0.01) glow.power = 0;
         }
 
-        // 1 at the pointer, 0 at the blob's slowly wobbling edge
+        // 1 around the pointer, 0 at the blob's slowly wobbling edge
         function glowAt(px, py, now) {
             const dx = px - glow.x, dy = py - glow.y, a = Math.atan2(dy, dx);
             const edge = 1 + 0.1 * Math.sin(3 * a + now / 700) + 0.07 * Math.sin(2 * a - now / 1100);
             const d = Math.hypot(dx, dy) / (cv.clientWidth * GLOW_RADIUS * edge);
-            return d < 1 ? glow.power * (1 - d * d) ** 2 : 0;
+            return d < 1 ? glow.power * Math.min(1, 2.5 * (1 - d * d) ** 2) : 0; // full colour for most of the blob, then a soft edge
         }
 
         function draw(now) {
@@ -68,23 +85,28 @@ export default function AsciiWave({ className }) {
             cx.font = `${ch < 16 ? 700 : 400} ${(ch / 1.2).toFixed(2)}px "JetBrains Mono", ui-monospace, monospace`;
             cx.textBaseline = "top";
             const css = getComputedStyle(cv);
-            const ink = css.getPropertyValue("--wave").trim(), light = css.getPropertyValue("--wave-glow").trim();
+            const ink = css.getPropertyValue("--wave").trim();
+            // dense letters are the darkest parts on a light page, but the brightest on a dark one
+            const dark = document.documentElement.classList.contains("dark");
             cx.fillStyle = ink;
             const still = reduce.matches, lit = !still && glow.power > 0;
             for (let y = 0; y < rows; y++) {
                 for (let x = 0; x < cols; x++) {
-                    const i = y * cols + x, lvl = L[i];
-                    if (!lvl) continue;
+                    const i = y * cols + x;
+                    const px = ox + x * cw, py = oy + y * ch;
+                    const g = lit ? glowAt(px + cw / 2, py + cw, now) : 0;
+                    const rest = dark ? Math.round(1 + (9 - L[i]) ** 2 / 8) : L[i]; // squared, so the sky stays dimmer than the foam
+                    const lvl = Math.round(rest + (9 - rest) * g); // letters thicken in the glow, so pale and dark colours still show
                     const chr = !still && now - t0 < born[i]
                         ? WILD[(Math.random() * WILD.length) | 0] // settle-in on load
                         : SETS[lvl][G[i] % SETS[lvl].length];
-                    cx.globalAlpha = 0.45 + (0.55 * lvl) / 9;
-                    const px = ox + x * cw, py = oy + y * ch;
-                    cx.fillText(chr, px, py);
-                    const g = lit ? glowAt(px + cw / 2, py + cw, now) : 0;
+                    if (g < 0.99) {
+                        cx.globalAlpha = (0.3 + (0.7 * rest) / 9) * (1 - g); // fades out so it doesn't muddy the print's colour
+                        cx.fillText(chr, px, py);
+                    }
                     if (g > 0.01) {
                         cx.globalAlpha = g;
-                        cx.fillStyle = light;
+                        cx.fillStyle = dark ? RGB[i] : INKED[i];
                         cx.fillText(chr, px, py);
                         cx.fillStyle = ink;
                     }
