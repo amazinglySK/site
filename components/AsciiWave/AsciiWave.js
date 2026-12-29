@@ -81,8 +81,8 @@ export default function AsciiWave({ className }) {
 
         function draw(now) {
             cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            cx.clearRect(0, 0, cv.width, cv.height);
-            cx.font = `${ch < 16 ? 700 : 400} ${(ch / 1.2).toFixed(2)}px "JetBrains Mono", ui-monospace, monospace`;
+            cx.clearRect(0, 0, cv.clientWidth, cv.clientHeight); // CSS px, because of the transform above
+            cx.font = `700 ${(ch / 1.2).toFixed(2)}px "JetBrains Mono", ui-monospace, monospace`;
             cx.textBaseline = "top";
             const css = getComputedStyle(cv);
             const ink = css.getPropertyValue("--wave").trim();
@@ -153,14 +153,14 @@ export default function AsciiWave({ className }) {
         cv.addEventListener("pointerleave", onLeave);
         const ro = new ResizeObserver(redraw);
         ro.observe(cv);
+        addEventListener("resize", redraw); // browser zoom can change the pixel ratio without changing the canvas size
         // theme switches only change --wave; with reduced motion nothing else would repaint
         const mo = new MutationObserver(() => draw(performance.now()));
         mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
         reduce.addEventListener("change", start);
         let alive = true;
         // nothing in the DOM uses JetBrains Mono, so fonts.ready would resolve before it is fetched
-        const fonts = ["400", "700"].map((w) => document.fonts.load(`${w} 16px "JetBrains Mono"`));
-        Promise.all(fonts).catch(() => {}).then(() => alive && start()); // on a font error, draw with the fallback
+        document.fonts.load('700 16px "JetBrains Mono"').catch(() => {}).then(() => alive && start()); // on a font error, draw with the fallback
 
         return () => {
             alive = false;
@@ -168,6 +168,7 @@ export default function AsciiWave({ className }) {
             cv.removeEventListener("pointermove", onMove);
             cv.removeEventListener("pointerleave", onLeave);
             ro.disconnect();
+            removeEventListener("resize", redraw);
             mo.disconnect();
             reduce.removeEventListener("change", start);
         };

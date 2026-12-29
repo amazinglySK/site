@@ -9,8 +9,10 @@ export default function HomePage({ posts }) {
     const [bio, setBio] = useState("short");
 
     return (
-        <div className="grid grid-cols-1 gap-6 md:min-h-[calc(100svh-8rem)] md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-12">
-            <div className="flex flex-col gap-8 px-3 py-4 md:px-6 md:py-12">
+        // the wave shrinks to fit short screens (11rem = padding, caption and footer; 0.757 = the art's shape) but stops
+        // at 32rem: any bigger and the gaps between its rows show as stripes. Larger screens grow the rem itself (_document.js).
+        <div className="grid grid-cols-1 gap-6 md:min-h-[calc(100svh-8.5rem)] md:grid-cols-[minmax(0,42rem)_min(42%,32rem,max(18rem,calc((100svh-11rem)*0.757)))] md:content-center md:justify-center md:gap-16">
+            <div className="flex flex-col gap-8 px-3 py-4 md:p-0">
                 <div className="flex items-center gap-3 md:gap-5">
                     <Avatar className="size-14 md:size-19">
                         <AvatarImage src="/pfp.jpg" alt="Shashwat Krishna" className="object-cover" />
@@ -91,7 +93,7 @@ export default function HomePage({ posts }) {
                 </nav>
             </div>
 
-            <div className="flex flex-col gap-2 md:justify-center">
+            <div className="mx-auto flex w-full max-w-lg flex-col gap-2">
                 <AsciiWave className="block w-full" />
                 <p className="px-3 text-sm text-muted-foreground md:px-0">
                     After Hokusai,{" "}

@@ -9,7 +9,7 @@ export default function Home({ posts }) {
             <Head>
                 <title>amazinglySK</title>
             </Head>
-            <main className="mx-auto max-w-310 p-3 md:p-6">
+            <main className="p-3 md:p-6">
                 <HomePage posts={posts} />
                 <Footer></Footer>
             </main>
