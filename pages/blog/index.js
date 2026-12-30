@@ -21,8 +21,8 @@ export default function Blog({ posts }) {
                         stylus (/ˈstʌɪləs/) : 🖋️
                     </h1>
                     <PostHome posts={posts} />
+                    <Footer></Footer>
                 </div>
-                <Footer></Footer>
             </main>
         </>
     );

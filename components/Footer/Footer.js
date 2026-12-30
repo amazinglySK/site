@@ -1,9 +1,9 @@
 export default function Footer() {
     let year = new Date().getFullYear();
     return (
-        <div className="mx-auto my-4 flex w-4/5 flex-col items-center justify-center gap-4 text-center text-sm">
+        <div className="mt-16 mb-4 flex flex-wrap justify-between gap-x-2 gap-y-1 text-[0.6875rem] sm:text-sm">
             <span>
-                Made with 💖 by{" "}
+                Made with love by{" "}
                 <a href="https://github.com/amazinglysk">amazinglysk</a>
             </span>
             <span>&copy; Shashwat Krishna {year}</span>
