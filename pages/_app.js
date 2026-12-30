@@ -14,7 +14,7 @@ function MyApp({ Component, pageProps }) {
                     crossOrigin="true"
                 />
                 <link
-                    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@700&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
                     rel="stylesheet"
                 />
                 <meta name="description" content="amazinglysk's website 🌐!"/>

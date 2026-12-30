@@ -8,7 +8,7 @@ export default function Home() {
             <Head>
                 <title>amazinglySK</title>
             </Head>
-            <main className="mx-auto max-w-[81rem] p-3 md:p-6">
+            <main className="mx-auto w-4/5 max-w-[81rem] py-3 md:py-6">
                 <HomePage />
                 <Footer></Footer>
             </main>
