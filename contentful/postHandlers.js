@@ -21,14 +21,14 @@ let calcReadingTime = (wordCount) => {
 };
 
 // Runs at build/ISR time, so props stay small: no post content is sent to the browser.
-// Newest first; pass a limit to fetch only the latest few (the homepage uses 3).
-export let GetAllPosts = async (limit = 1000) => {
+// Newest first.
+export let GetAllPosts = async () => {
     const [res, tagNames] = await Promise.all([
         client.getEntries({
             content_type: "post",
             select: "sys.id,fields.title,fields.desc,fields.slug,metadata.tags,fields.content",
             order: "-sys.createdAt",
-            limit, // default is Contentful's max per request; plenty for this blog
+            limit: 1000, // default is Contentful's max per request; plenty for this blog
         }),
         LoadAllTags(),
     ]);

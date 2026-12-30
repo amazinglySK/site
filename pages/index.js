@@ -1,31 +1,22 @@
 import HomePage from "@components/Home/Home";
 import Footer from "@components/Footer/Footer";
 import Head from "next/head";
-import { GetAllPosts } from "@contentful/postHandlers";
 
-export default function Home({ posts }) {
+export default function Home() {
     return (
         <>
             <Head>
                 <title>amazinglySK</title>
             </Head>
-            <main className="p-3 md:p-6">
-                <HomePage posts={posts} />
+            <main className="mx-auto max-w-[81rem] p-3 md:p-6">
+                <HomePage />
                 <Footer></Footer>
             </main>
         </>
     );
 }
 
+// rebuilt daily so the footer's year doesn't freeze at the last deploy
 export async function getStaticProps() {
-    const posts = (await GetAllPosts(3)).map((p) => ({
-        title: p.title,
-        slug: p.slug,
-        readingTime: p.readingTime,
-        tag: p.tags[0] ?? null,
-    }));
-    return {
-        props: { posts },
-        revalidate: 300,
-    };
+    return { props: {}, revalidate: 86400 };
 }

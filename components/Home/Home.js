@@ -5,20 +5,27 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import AsciiWave from "@components/AsciiWave/AsciiWave";
 import ThemeToggle from "@components/ThemeToggle/ThemeToggle";
 
-export default function HomePage({ posts }) {
+const LINKS = [
+    { label: "GitHub", note: "my reservoir of code and projects", href: "https://github.com/amazinglySK", target: "_blank", rel: "noopener noreferrer" },
+    { label: "Resume", note: "me, in a suit and tie", href: "/resume.pdf", target: "_blank" },
+    { label: "Blog", note: "stylus, my archive of thoughts", href: "/blog" },
+    { label: "Email", note: "say hi! reach out!", href: "mailto:krish183@msu.edu" },
+];
+
+export default function HomePage() {
     const [bio, setBio] = useState("short");
 
     return (
-        // the wave shrinks to fit short screens (11rem = padding, caption and footer; 0.757 = the art's shape) but stops
+        // the wave shrinks to fit short screens (11.75rem = padding, caption and footer; 0.757 = the art's shape) but stops
         // at 32rem: any bigger and the gaps between its rows show as stripes. Larger screens grow the rem itself (_document.js).
-        <div className="grid grid-cols-1 gap-6 md:min-h-[calc(100svh-8.5rem)] md:grid-cols-[minmax(0,42rem)_min(42%,32rem,max(18rem,calc((100svh-11rem)*0.757)))] md:content-center md:justify-center md:gap-16">
-            <div className="flex flex-col gap-8 px-3 py-4 md:p-0">
-                <div className="flex items-center gap-3 md:gap-5">
+        <div className="grid grid-cols-1 gap-6 md:min-h-[calc(100svh-9.25rem)] md:grid-cols-[minmax(0,1fr)_min(42%,32rem,max(18rem,calc((100svh-11.75rem)*0.757)))] md:content-center md:gap-16">
+            <div className="flex flex-col gap-8 px-3 py-4 md:justify-center md:p-0">
+                <div className="flex items-end gap-3 md:gap-5">
                     <Avatar className="size-14 md:size-19">
                         <AvatarImage src="/pfp.jpg" alt="Shashwat Krishna" className="object-cover" />
                         <AvatarFallback className="text-2xl">SK</AvatarFallback>
                     </Avatar>
-                    <h1 className="text-3xl leading-none font-semibold tracking-tight md:text-5xl">
+                    <h1 className="text-4xl leading-none font-semibold tracking-tight md:text-5xl xl:text-6xl">
                         Hi, I&apos;m <span className="text-primary">Shashwat</span>
                     </h1>
                     <ThemeToggle className="ml-auto self-start" />
@@ -60,36 +67,21 @@ export default function HomePage({ posts }) {
                     )}
                 </div>
 
-                <section>
-                    <h2 className="mb-1.5 text-sm font-semibold text-muted-foreground">Writing on stylus</h2>
-                    <ul>
-                        {posts.map((p) => (
-                            <li key={p.slug}>
-                                <Link
-                                    href={`/blog/${p.slug}`}
-                                    className="flex justify-between gap-4 py-2 text-xl text-foreground hover:text-link"
-                                >
-                                    {p.title}
-                                    <small className="pt-1 text-sm whitespace-nowrap text-muted-foreground">
-                                        {p.tag && `${p.tag} · `}
-                                        {p.readingTime} min
-                                    </small>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-
                 <blockquote className="max-w-prose text-lg text-muted-foreground italic [&_strong]:text-link [&_strong]:not-italic">
                     &ldquo;First part of your life you <strong>learn</strong>; second part you <strong>earn</strong>;
                     third part you <strong>return</strong>.&rdquo; Denzel Washington
                 </blockquote>
 
-                <nav aria-label="Links" className="mt-auto flex flex-wrap gap-x-6.5 gap-y-2.5 text-lg">
-                    <a href="https://github.com/amazinglySK" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="/resume.pdf" target="_blank">Resume</a>
-                    <Link href="/blog">Blog</Link>
-                    <a href="mailto:krish183@msu.edu">Email</a>
+                <nav aria-label="Links" className="flex flex-col gap-2.5 text-lg">
+                    <p>Here are a few useful links:</p>
+                    <ul className="flex flex-col gap-2">
+                        {LINKS.map(({ label, note, ...link }) => (
+                            <li key={label} className="flex gap-4">
+                                <Link {...link} className="w-20 shrink-0">{label}</Link>
+                                <span className="text-muted-foreground">{note}</span>
+                            </li>
+                        ))}
+                    </ul>
                 </nav>
             </div>
 
