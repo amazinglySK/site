@@ -36,7 +36,7 @@ export default function HomePage() {
         <>
             {/* the wave shrinks to fit short screens (11.75rem = padding, caption and footer; 0.757 = the art's shape) but stops
                 at 32rem: any bigger and the gaps between its rows show as stripes. Larger screens grow the rem itself (_document.js). */}
-            <div className="grid grid-cols-1 gap-6 md:min-h-[calc(100svh-9.25rem)] md:grid-cols-[minmax(0,1fr)_min(42%,32rem,max(18rem,calc((100svh-11.75rem)*0.757)))] md:content-center md:gap-16">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_min(42%,32rem,max(18rem,calc((100svh-11.75rem)*0.757)))] md:gap-16">
                 <div className="flex flex-col gap-8 py-4 md:justify-center md:p-0">
                     <div className="flex items-end gap-3 lg:gap-5">
                         <Avatar className="size-14 lg:size-19">
@@ -98,7 +98,7 @@ export default function HomePage() {
                 </div>
             </div>
 
-            <section className="mt-16 flex flex-col gap-14 py-4 md:min-h-[calc(100svh-9.25rem)] md:justify-center md:gap-20 md:p-0">
+            <section className="mt-16 flex flex-col gap-14 py-4 md:mt-28 md:gap-20 md:p-0">
                 <figure className="flex flex-col gap-6">
                     {/* the negative indent hangs the opening quote mark in the margin */}
                     <blockquote className="indent-[-0.42em] font-serif text-4xl leading-tight text-pretty md:text-5xl md:leading-tight xl:text-6xl xl:leading-tight [&_em]:text-link">
