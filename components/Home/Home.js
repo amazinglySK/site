@@ -38,12 +38,12 @@ export default function HomePage() {
                 at 32rem: any bigger and the gaps between its rows show as stripes. Larger screens grow the rem itself (_document.js). */}
             <div className="grid grid-cols-1 gap-6 md:min-h-[calc(100svh-9.25rem)] md:grid-cols-[minmax(0,1fr)_min(42%,32rem,max(18rem,calc((100svh-11.75rem)*0.757)))] md:content-center md:gap-16">
                 <div className="flex flex-col gap-8 py-4 md:justify-center md:p-0">
-                    <div className="flex items-center gap-3 lg:gap-5">
+                    <div className="flex items-end gap-3 lg:gap-5">
                         <Avatar className="size-14 lg:size-19">
                             <AvatarImage src="/pfp.jpg" alt="Shashwat Krishna" className="object-cover" />
                             <AvatarFallback className="text-2xl">SK</AvatarFallback>
                         </Avatar>
-                        <h1 className="text-3xl leading-none font-semibold tracking-tight lg:text-5xl">
+                        <h1 className="text-4xl leading-none font-semibold tracking-tight lg:text-5xl xl:text-6xl">
                             Hi, I&apos;m <span className="text-primary">Shashwat</span>
                         </h1>
                         <ThemeToggle className="ml-auto self-start" />
